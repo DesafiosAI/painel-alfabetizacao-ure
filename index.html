@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alfabetização na URE</title>
+<meta name="claude:search" content="Painel de alfabetização e leitura com dados do Saeb. Mostra o percentual de crianças alfabetizadas no 2º ano nas redes públicas, o acerto por habilidade e a escrita de palavras, e uma tabela de escolas estaduais com o desempenho em leitura no 5º ano, com busca, ordenação e detalhe por escola. Gráficos de barras em azul, cinza e laranja, tema claro e escuro.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0d0f);--band:light-dark(#0f3d7a,#10294b);--soft:light-dark(#eef2f7,#191b1f);--ink:light-dark(#171a1f,#efefef);--ink2:light-dark(#555c68,#a8acb4);--line:light-dark(#d9dde4,#33363c);--blue:light-dark(#1b64be,#6aabf1);--gray:light-dark(#a3a3a3,#767676);--ab:light-dark(#d9541a,#ee7434);--bas:light-dark(#b4b8bf,#5f636b);--ad:light-dark(#338ced,#2f74cf);--av:light-dark(#1757ac,#7db6f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.top{background:var(--band);color:#fff}.top a{color:#fff}
+.soft{background:var(--soft)}
+h1,h2{font-family:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);max-width:22ch}h2{font-size:clamp(25px,3.4vw,34px);max-width:30ch}
+h3{font-size:17px;line-height:1.3;margin:0 0 4px}
+p{margin:12px 0 0;max-width:70ch}.s{font-size:14px;color:var(--ink2)}
+.aviso{border:1px solid #ffffff66;border-radius:10px;padding:14px 16px;margin-top:22px;max-width:78ch}.aviso p{margin:4px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:18px}nav a{padding:10px 0}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px 48px;margin-top:28px}
+.ci{margin-top:22px}.ci .r{display:grid;grid-template-columns:minmax(120px,210px) 1fr 58px;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.ci .r.n{border-top:2px solid var(--ink2);margin-top:6px}
+.tr{position:relative;height:22px}.tr::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat}
+.tr i{position:absolute;top:9px;height:4px;border-radius:2px;opacity:.45}.tr b{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;margin-left:-7px;border:2px solid var(--soft)}
+.y23 .tr i,.y23 .tr b{background:var(--gray)}.y25 .tr i,.y25 .tr b{background:var(--blue)}
+.v{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.ax{display:grid;grid-template-columns:minmax(120px,210px) 1fr 58px;gap:12px;font-size:13px;color:var(--ink2)}.ax div{display:flex;justify-content:space-between}
+.bar{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 54px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+.bar i{display:block;height:14px;background:var(--blue);border-radius:0 4px 4px 0}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--ink2);margin-top:14px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.st{display:flex;gap:2px;height:20px;min-width:130px}.st span{display:block}.st span:first-child{border-radius:4px 0 0 4px}.st span:last-child{border-radius:0 4px 4px 0}
+.cmp{display:grid;gap:10px;margin-top:20px}.cmp .r{display:grid;grid-template-columns:minmax(110px,220px) 1fr 58px;gap:12px;align-items:center}.cmp .st{height:28px;min-width:0}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:end}.ctl label{display:grid;gap:4px;font-size:14px;color:var(--ink2)}
+input,select{font:16px "IBM Plex Sans",system-ui,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--ink2);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.scroll{overflow-x:auto;margin-top:16px}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th{font-size:13px;font-weight:500;color:var(--ink2);vertical-align:bottom;line-height:1.3}
+th:first-child,td:first-child{text-align:left;padding-left:0}td.b{width:24%}
+td button{font:500 15px/1.35 "IBM Plex Sans",system-ui,sans-serif;color:var(--blue);background:none;border:0;padding:6px 0;text-align:left;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.top :focus-visible{outline-color:#fff}
+.det td{background:var(--soft);text-align:left;padding:16px}.det .cmp{margin-top:8px}
+@media(max-width:640px){.ci .r,.ax{grid-template-columns:104px 1fr 50px;gap:8px;font-size:14px}.cmp .r{grid-template-columns:96px 1fr 50px;gap:8px;font-size:14px}
+thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 0;text-align:left}td:first-child,td.b,.det td{grid-column:1/-1;width:auto}td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--ink2)}.det td{padding:12px}}
+</style></head><body>
+<header class="band top"><div class="in">
+<h1>Alfabetização na URE: o que o Saeb mostra e o que não mostra</h1>
+<p id="lead"></p>
+<div class="aviso"><strong>O Saeb não tem resultado de alfabetização por escola.</strong>
+<p>O teste do 2º ano é aplicado por amostra. Pela Portaria Inep nº 435/2025 (art. 24), as aplicações amostrais geram resultados para o Brasil e as unidades da Federação. Por isso este painel traz a alfabetização das redes, no 2º ano, e a leitura das escolas da URE no 5º ano. Os dois indicadores não são equivalentes.</p></div>
+<nav aria-label="Seções"><a href="#redes">2º ano nas redes</a><a href="#escolas">5º ano por escola</a><a href="#metodo">Fontes e método</a></nav>
+</div></header>
+<main>
+<section class="band soft" id="redes"><div class="in">
+<h2>Crianças alfabetizadas ao fim do 2º ano, por rede</h2>
+<p>Percentual de estudantes com 743 pontos ou mais em Língua Portuguesa, corte do Inep para “alfabetizado”.</p>
+<div class="leg"><span><i style="background:var(--gray)"></i>2023</span><span><i style="background:var(--blue)"></i>2025</span><span>Faixa: margem de erro de 95%</span></div>
+<div class="ci" id="ci"></div>
+<p id="sig"></p>
+<div class="g2"><div><h3>O que as crianças acertam no teste, 2025</h3><p class="s" style="margin:0 0 12px">Média de acerto nos itens de múltipla escolha, rede pública de São Paulo. Os itens têm dificuldades diferentes, então a comparação entre habilidades é indicativa.</p><div id="hab"></div></div>
+<div><h3>Como escrevem palavras ditadas, 2025</h3><p class="s" style="margin:0 0 12px">Conceito nas duas questões de escrita de palavras, rede pública de São Paulo.</p><div id="esc2"></div></div></div>
+</div></section>
+<section class="band" id="escolas"><div class="in">
+<h2>Leitura no 5º ano nas escolas da URE</h2>
+<p>Esta é a primeira medida do Saeb com resultado por escola depois do ciclo de alfabetização. A turma do 5º ano de 2025, em trajetória regular, estava no 2º ano em 2022. O resultado indica quem chegou ao fim dos anos iniciais com leitura muito frágil, mas não mede as turmas de 2º ano de hoje.</p>
+<div class="leg"><span><i style="background:var(--ab)"></i>Abaixo do Básico (menos de 150)</span><span><i style="background:var(--bas)"></i>Básico (150 a 199)</span><span><i style="background:var(--ad)"></i>Adequado (200 a 249)</span><span><i style="background:var(--av)"></i>Avançado (250 ou mais)</span></div>
+<div class="cmp" id="cmp"></div><p class="s" id="cmpn"></p>
+<div class="ctl"><label for="ano">Edição<select id="ano"><option>2025</option><option>2023</option><option>2021</option></select></label>
+<label for="ord">Ordenar por<select id="ord"><option value="ab">Maior % Abaixo do Básico</option><option value="n">Mais estudantes Abaixo do Básico</option><option value="d">Maior aumento desde a edição anterior</option><option value="nome">Nome</option></select></label>
+<label for="q">Buscar escola<input id="q" type="search" autocomplete="off"></label></div>
+<p class="s" id="cont" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th scope="col">Escola</th><th scope="col" style="text-align:left">Distribuição</th><th scope="col">Abaixo do Básico</th><th scope="col">Estudantes (estimativa)</th><th scope="col">Variação desde a edição anterior</th><th scope="col">Abaixo do Básico nas escolas similares</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+<section class="band soft" id="metodo"><div class="in"><h2>Fontes e método</h2>
+<div class="g2"><div><h3>2º ano</h3><p>Microdados do Saeb 2023 e 2025 (arquivo TS_ALUNO_2EF), com o peso amostral do Inep. As médias e a distribuição por nível de 2025 da rede estadual do Brasil reproduzem a planilha oficial de resultados (752,57 pontos).</p>
+<p>A planilha oficial de 2025 traz o 2º ano só para o Brasil. Os números de São Paulo são estimativas calculadas para este painel a partir dos microdados, não resultados publicados pelo Inep.</p>
+<p>A margem de erro foi calculada pela variação entre escolas dentro de cada estrato. A separação entre redes usa o código do estrato, conferida com as médias oficiais por rede.</p>
+<p>Nos microdados, os códigos de escola são fictícios, medida que o Inep adota por causa da LGPD. Não há como localizar neles as escolas da URE.</p></div>
+<div><h3>5º ano</h3><p>Resultados finais do Boletim da Escola (Inep), Língua Portuguesa, edições 2021, 2023 e 2025. Há boletim de 5º ano para 41 das 90 escolas do cadastro em ao menos uma edição.</p>
+<p>Os nomes e cortes das faixas são os do SARESP, aplicados à escala do Saeb. O Inep não adota essa classificação.</p>
+<p>O número de estudantes é estimado: percentual da faixa multiplicado pelos presentes. Em escolas pequenas, poucos estudantes mudam muito o percentual.</p>
+<h3 style="margin-top:20px">Habilidades</h3><p>Nomes conforme a Matriz de Referência do 2º ano (Inep, 2020). Os microdados trazem só os códigos H1 a H9, associados aqui na ordem em que a matriz lista as habilidades.</p></div></div>
+</div></section></main>
+<script src="dados.js"></script>
+<script>{
+const A=window.ALF,R=A.ref,$=i=>document.getElementById(i),
+f=(x,d=1)=>x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),
+E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+sum=(a,i,j)=>a.slice(i,j).reduce((x,y)=>x+y,0),
+fx=n=>[sum(n,0,2),sum(n,2,4),sum(n,4,6),sum(n,6,10)],N=['Abaixo do Básico','Básico','Adequado','Avançado'],C=['ab','bas','ad','av'],
+st=n=>{const v=fx(n),t=v.map((x,i)=>N[i]+' '+f(x)+'%').join(', ');return `<div class="st" role="img" aria-label="${t}" title="${t}">${v.map((x,i)=>x>0?`<span style="flex:${x} 0 0;background:var(--${C[i]})"></span>`:'').join('')}</div>`},
+nome=s=>s.toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/ (De|Da|Do|Dos|Das|E) /g,m=>m.toLowerCase());
+const sp=R.sp_pub_2025;
+$('lead').textContent=`Na rede pública de São Paulo, cerca de ${f(sp.alf,0)}% das crianças estavam alfabetizadas ao fim do 2º ano em 2025, com margem de ${f(sp.me,0)} pontos. No 5º ano das escolas da URE, ${f(ure('2025')[0])}% dos estudantes estavam no nível Abaixo do Básico em leitura.`;
+function ure(y){const t=A.esc.filter(e=>e[2][y]),P=t.reduce((s,e)=>s+e[2][y][2],0);return [0,1,2,3].map(i=>t.reduce((s,e)=>s+fx(e[2][y][0])[i]*e[2][y][2],0)/P)}
+const G=[['br_pub','Brasil, rede pública'],['br_est','Brasil, rede estadual'],['sp_pub','São Paulo, rede pública'],['sp_est','São Paulo, rede estadual']],L=30,H=90,px=x=>(x-L)/(H-L)*100;
+$('ci').innerHTML=G.map(([k,n])=>[2023,2025].map(y=>{const o=R[k+'_'+y],t=`${n}, ${y}: ${f(o.alf)}%, entre ${f(o.alf-o.me)}% e ${f(o.alf+o.me)}%. Amostra: ${f(o.alunos,0)} estudantes de ${f(o.escolas,0)} escolas`;
+return `<div class="r y${y%100} ${y==2023?'n':''}"><span>${y==2023?`<b>${n}</b><br>`:''}${y} <span class="s">(${f(o.escolas,0)} escolas)</span></span><div class="tr" role="img" aria-label="${t}" title="${t}"><i style="left:${px(o.alf-o.me)}%;width:${2*o.me/(H-L)*100}%"></i><b style="left:${px(o.alf)}%"></b></div><span class="v">${f(o.alf)}%</span></div>`}).join('')).join('')+`<div class="ax"><span></span><div><span>${L}%</span><span>60%</span><span>${H}%</span></div><span></span></div>`;
+const a=R.sp_est_2025;
+$('sig').textContent=`A alta entre 2023 e 2025 é segura na rede pública do Brasil. Em São Paulo o número também subiu, mas as margens se sobrepõem e a amostra não permite afirmar que houve avanço. A linha da rede estadual paulista em 2025 vem de só ${a.escolas} escolas e ${a.alunos} estudantes: use como ordem de grandeza, não como meta ou comparação.`;
+const HN={H1:'Relacionar sons e escrita',H2:'Ler palavras',H4:'Ler frases',H5:'Localizar informações explícitas em textos',H6:'Reconhecer a finalidade de um texto',H7:'Inferir o assunto de um texto',H8:'Inferir informações em textos verbais',H9:'Inferir informações em textos verbais e não verbais'},
+bars=a=>a.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${v}%"></i><span class="v">${f(v)}%</span></div>`).join('');
+$('hab').innerHTML=bars(Object.entries(HN).map(([k,n])=>[n,sp.hab[k]]).sort((x,y)=>y[1]-x[1]));
+$('esc2').innerHTML=bars([['Ortográfica','A'],['Alfabética','B'],['Silábico-alfabética','E'],['Silábica','F'],['Incompreensível','G'],['Em branco','N']].map(([n,k])=>[n,sp.escrita[k]]))+`<p class="s">Na produção de texto, ${f(sp.texto.NL)}% das respostas foram anuladas e ${f(sp.texto.BR)}% ficaram em branco.</p>`;
+const prev={2025:'2023',2023:'2021'},open=new Set,row=(n,h,v)=>`<div class="r"><span>${n}</span>${h}<span class="v">${f(v)}%</span></div>`;
+function raw(v){let o=[v[0],0,v[1],0,v[2],0,v[3],0,0,0];return o}
+function draw(){const y=$('ano').value,p=prev[y],q=$('q').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),o=$('ord').value,u=ure(y);
+$('cmp').innerHTML=row('<b>Escolas da URE</b>',st(raw(u)),u[0])+row('Município de São Paulo',st(A.tot[y].mun),sum(A.tot[y].mun,0,2))+row('Estado de São Paulo',st(A.tot[y].uf),sum(A.tot[y].uf,0,2));
+let t=A.esc.filter(e=>e[2][y]).map(e=>{const d=e[2][y],ab=sum(d[0],0,2),b=p&&e[2][p];return{c:e[0],nome:nome(e[1]),d,e:e[2],ab,n:Math.round(ab*d[2]/100),dl:b?ab-sum(b[0],0,2):null,s:d[1].length?sum(d[1],0,2):null}});
+const tot=t.length,est=t.reduce((s,x)=>s+x.ab*x.d[2]/100,0);
+$('cmpn').textContent=`Percentual à direita: Abaixo do Básico em ${y}. Na URE, cerca de ${f(est,0)} estudantes em ${tot} escolas. Município e estado conforme os totais informados no Boletim da Escola.`;
+t=t.filter(x=>(x.nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()+x.c).includes(q));
+t.sort((a,b)=>o=='nome'?a.nome.localeCompare(b.nome):o=='n'?b.n-a.n||b.ab-a.ab:o=='d'?(b.dl??-999)-(a.dl??-999):b.ab-a.ab);
+$('cont').textContent=t.length?`${t.length} de ${tot} escolas com resultado em ${y}. Toque no nome para ver as edições.`:'Nenhuma escola encontrada nesta edição.';
+$('tb').innerHTML=t.map(x=>`<tr><td><button type="button" data-c="${x.c}" aria-expanded="${open.has(x.c)}">${E(x.nome)}</button></td><td class="b">${st(x.d[0])}</td><td data-l="Abaixo do Básico"><b>${f(x.ab)}%</b></td><td data-l="Estudantes (estimativa)">${x.n} de ${x.d[2]}</td><td data-l="Variação">${x.dl==null?'sem dado':(x.dl>=.05?'+':'')+f(x.dl)+' p.p.'}</td><td data-l="Escolas similares, Abaixo do Básico">${x.s==null?'sem dado':f(x.s)+'%'}</td></tr>`+(open.has(x.c)?`<tr class="det"><td colspan="6"><b>Abaixo do Básico por edição</b><div class="cmp">${['2021','2023','2025'].map(k=>x.e[k]?row(`${k}<br><span class="s">média ${f(x.e[k][4],0)}</span>`,st(x.e[k][0]),sum(x.e[k][0],0,2)):`<div class="s">${k}: sem resultado divulgado</div>`).join('')}</div><p class="s">Código Inep ${x.c}. Em ${y}, ${x.d[2]} presentes de ${x.d[3]} matriculados.</p></td></tr>`:'')).join('')}
+$('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.c;open.has(c)?open.delete(c):open.add(c);draw();document.querySelector(`button[data-c="${c}"]`)?.focus()});
+for(const i of['ano','ord','q'])$(i).addEventListener('input',draw);
+const h=window.claude?.hot;h?.snapshot?.(()=>({a:$('ano').value,o:$('ord').value,q:$('q').value,x:[...open]}));
+const go=s=>{if(s?.a){$('ano').value=s.a;$('ord').value=s.o;$('q').value=s.q;(s.x||[]).forEach(c=>open.add(c))}draw()};
+h?.ready?h.ready(go):go(h?.data);
+}</script></body></html>
